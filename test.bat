@@ -17,6 +17,11 @@ if "%WAIT_TIMEOUT_SEC%"=="" set "WAIT_TIMEOUT_SEC=900"
 
 set "SERVER_JAR=%SERVER_DIR%\Lychee-Arena-Server-1.0.0-SNAPSHOT.jar"
 set "MAP_FILE=%SERVER_DIR%\map_config.json"
+if "%~3"=="" goto map_ready
+set "MAP_FILE=%~3"
+if exist "%MAP_FILE%" goto map_ready
+set "MAP_FILE=%SERVER_DIR%\%~3"
+:map_ready
 set "MATCH_ID=local-debug-l1"
 
 where java >nul 2>nul
@@ -50,6 +55,7 @@ del /q "%SERVER_DIR%\replay.txt" "%SERVER_DIR%\debug_replay.txt" "%SERVER_DIR%\c
 echo [1/3] Starting Lychee Arena Server on 127.0.0.1:%PORT%
 echo       Output directory: "%SERVER_DIR%"
 echo       Seed: %SEED%
+echo       Map: "%MAP_FILE%"
 start "lychee-server" /D "%SERVER_DIR%" cmd /c java -jar "%SERVER_JAR%" --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% --camp-policy fixed --red-player-id 1001 --blue-player-id 2002 -p %PORT% -m "%MAP_FILE%" -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
 
 timeout /t 3 /nobreak >nul
