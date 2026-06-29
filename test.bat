@@ -30,6 +30,20 @@ if errorlevel 1 (
   goto fail
 )
 
+for /f "tokens=3" %%V in ('java -version 2^>^&1 ^| findstr /i "version"') do set "JAVA_VERSION=%%~V"
+for /f "tokens=1 delims=." %%M in ("%JAVA_VERSION%") do set "JAVA_MAJOR=%%M"
+if "%JAVA_MAJOR%"=="1" (
+  for /f "tokens=2 delims=." %%M in ("%JAVA_VERSION%") do set "JAVA_MAJOR=%%M"
+)
+if "%JAVA_MAJOR%"=="" (
+  echo [ERROR] Unable to detect Java version. Please install JDK 21+ and make java available in PATH.
+  goto fail
+)
+if %JAVA_MAJOR% LSS 21 (
+  echo [ERROR] JDK 21+ is required. Current Java version is %JAVA_VERSION%.
+  goto fail
+)
+
 if not exist "%SERVER_JAR%" (
   echo [ERROR] Missing server jar: "%SERVER_JAR%"
   goto fail
@@ -84,6 +98,13 @@ goto wait_loop
 :done
 echo.
 echo Match finished.
+for /f %%L in ('find /v /c "" ^< "%SERVER_DIR%\data.csv"') do set "DATA_LINES=%%L"
+if %DATA_LINES% LSS 2 (
+  echo [ERROR] Match finished without player score rows in "%SERVER_DIR%\data.csv".
+  echo Check "%SERVER_DIR%\log.txt" and the server/client/demo command windows.
+  goto fail
+)
+call :sync_ui_replay
 echo Outputs:
 echo   "%SERVER_DIR%\replay.txt"
 echo   "%SERVER_DIR%\debug_replay.txt"
@@ -94,6 +115,20 @@ echo.
 echo Score file:
 type "%SERVER_DIR%\data.csv"
 goto end
+
+:sync_ui_replay
+set "UI_STREAMING="
+for /d %%D in ("%ROOT%ui\Builds\*") do (
+  if not defined UI_STREAMING (
+    if exist "%%~fD\StreamingAssets" set "UI_STREAMING=%%~fD\StreamingAssets"
+  )
+)
+if defined UI_STREAMING (
+  copy /Y "%SERVER_DIR%\replay.txt" "%UI_STREAMING%\replay.txt" >nul 2>nul
+  copy /Y "%SERVER_DIR%\replay.txt" "%UI_STREAMING%\reply.txt" >nul 2>nul
+  echo Synced replay to UI StreamingAssets: "%UI_STREAMING%\replay.txt"
+)
+exit /b 0
 
 :timeout
 echo.

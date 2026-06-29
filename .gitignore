@@ -4,6 +4,17 @@ server/debug_replay.txt
 server/client_debug.txt
 server/data.csv
 server/log.txt
+server/server.stdout.log
+server/server.stderr.log
+server/client.stdout.log
+server/client.stderr.log
+server/demo.stdout.log
+server/demo.stderr.log
+
+# Keep local source archives out of git after extracting UI builds
+ui/*.zip
+ui/**/.lychee_web_server.pid
+ui/**/.lychee_web_server.log
 
 # Local OS/editor noise
 .DS_Store
