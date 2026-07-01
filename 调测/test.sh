@@ -32,7 +32,7 @@ sync_replay_to_ui() {
   local replay="$SERVER_DIR/replay.txt"
   [[ -f "$replay" ]] || return 0
   local ui_build
-  ui_build="$(find "$ROOT/ui/Builds" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | head -n 1 || true)"
+  ui_build="$(find "$ROOT/ui" -mindepth 1 -maxdepth 1 -type d -name 'LycheeReplay_WebGL_*' 2>/dev/null | sort | head -n 1 || true)"
   [[ -n "$ui_build" && -d "$ui_build/StreamingAssets" ]] || return 0
   cp "$replay" "$ui_build/StreamingAssets/replay.txt"
   cp "$replay" "$ui_build/StreamingAssets/reply.txt"

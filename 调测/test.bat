@@ -126,7 +126,7 @@ goto end
 
 :sync_ui_replay
 set "UI_STREAMING="
-for /d %%D in ("%ROOT%ui\Builds\*") do (
+for /d %%D in ("%ROOT%ui\LycheeReplay_WebGL_*") do (
   if not defined UI_STREAMING (
     if exist "%%~fD\StreamingAssets" set "UI_STREAMING=%%~fD\StreamingAssets"
   )
