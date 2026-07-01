@@ -46,6 +46,6 @@ echo 关闭本窗口或按 Ctrl+C 可停止服务端。对局结束后，回放/
 echo.
 
 cd /d "%SERVER_DIR%"
-"%SERVER_EXE%" --mode client-debug --debug-visibility full --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
+"%SERVER_EXE%" --mode client-debug --debug-visibility full --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r . -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
 
 endlocal

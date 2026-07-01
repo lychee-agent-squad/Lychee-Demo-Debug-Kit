@@ -75,7 +75,7 @@ echo "      Seed: $SEED"
     --seed "$SEED" \
     --match-id "$MATCH_ID" \
     -p "$PORT" \
-    -r "$SERVER_DIR" \
+    -r . \
     -a "$ROUND_TIMEOUT_MS" \
     -c 30000 \
     -d 30000 >"$SERVER_DIR/server.stdout.log" 2>"$SERVER_DIR/server.stderr.log"

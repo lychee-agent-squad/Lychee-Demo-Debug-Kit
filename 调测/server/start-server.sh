@@ -53,7 +53,7 @@ exec "$SERVER_BIN" \
   --seed "$SEED" \
   --match-id "$MATCH_ID" \
   -p "$PORT" \
-  -r "$SERVER_DIR" \
+  -r . \
   -a "$ROUND_TIMEOUT_MS" \
   -c 30000 \
   -d 30000
