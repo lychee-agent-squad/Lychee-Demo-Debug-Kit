@@ -166,3 +166,12 @@ echo "  $SERVER_DIR/log.txt"
 echo
 echo "Score file:"
 cat "$SERVER_DIR/data.csv"
+
+if [[ "${NO_UI:-0}" == "1" ]]; then
+  echo
+  echo "NO_UI=1 set; skipping replay UI. Start it later with: ./ui/start-ui.sh"
+else
+  echo
+  echo "[UI] 拉起回放 UI 播放本局回放（设 NO_UI=1 可跳过）..."
+  "$ROOT/ui/start-ui.sh" || echo "[WARN] UI 启动失败，可稍后手动运行 ./ui/start-ui.sh"
+fi
