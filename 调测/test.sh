@@ -107,12 +107,17 @@ while [[ ! -f "$SERVER_DIR/data.csv" ]]; do
   fi
   sleep 2
   waited=$((waited + 2))
+  # 心跳：从服务端日志取当前回合，让终端看得出对局在推进（不是卡死）。
+  cur_round="$(grep -oE '"round":[0-9]+' "$SERVER_DIR/server.stdout.log" 2>/dev/null | tail -1 | grep -oE '[0-9]+')"
+  printf '\r  对局进行中… round %s，已等待 %ss（默认约几分钟；想更快可 ROUND_TIMEOUT_MS=50，Ctrl+C 可中止）   ' "${cur_round:-?}" "$waited"
   if (( waited >= WAIT_TIMEOUT_SEC )); then
+    echo
     echo "[ERROR] Timed out before server/data.csv was generated." >&2
     echo "Check $SERVER_DIR/log.txt and the client/demo logs in $SERVER_DIR." >&2
     exit 1
   fi
 done
+printf '\n'
 
 wait "$SERVER_PID" || true
 wait "$CLIENT_PID" || true

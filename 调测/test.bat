@@ -61,6 +61,9 @@ set /a WAITED=0
 if exist "%SERVER_DIR%\data.csv" goto done
 timeout /t 2 /nobreak >nul
 set /a WAITED=%WAITED%+2
+rem 心跳：每 10 秒打印一行，表示对局仍在进行（服务端/客户端各自的窗口也在滚日志）。
+set /a HB=WAITED %% 10
+if %HB%==0 echo   Match running... elapsed %WAITED%s ^(server/client/demo run in their own windows; ROUND_TIMEOUT_MS=50 for a faster match^)
 if %WAITED% GEQ %WAIT_TIMEOUT_SEC% goto timeout
 goto wait_loop
 
