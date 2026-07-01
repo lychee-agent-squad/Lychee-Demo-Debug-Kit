@@ -11,7 +11,6 @@ SEED="${2:-20260618}"
 ROUND_TIMEOUT_MS="${ROUND_TIMEOUT_MS:-500}"
 WAIT_TIMEOUT_SEC="${WAIT_TIMEOUT_SEC:-900}"
 MATCH_ID="local-debug-l1"
-JAVA_BIN="${JAVA_BIN:-java}"
 
 # 按当前系统选原生服务端二进制（Mac arm64 用 macos 版，其余用 Linux x86-64 ELF）
 case "$(uname -s)-$(uname -m)" in
@@ -47,25 +46,6 @@ cleanup() {
   return "$code"
 }
 trap cleanup EXIT
-
-check_java() {
-  command -v "$JAVA_BIN" >/dev/null 2>&1 || {
-    echo "[ERROR] Java is not available: $JAVA_BIN" >&2
-    echo "Set JAVA_BIN=/path/to/java or install JDK 21+ in PATH." >&2
-    exit 1
-  }
-  local version_line major
-  version_line="$("$JAVA_BIN" -version 2>&1 | head -n 1)"
-  major="$(printf '%s\n' "$version_line" | sed -E 's/.*version "([0-9]+).*/\1/')"
-  if [[ ! "$major" =~ ^[0-9]+$ || "$major" -lt 21 ]]; then
-    echo "[ERROR] JDK 21+ is required. Current java: $version_line" >&2
-    echo "Set JAVA_BIN=/path/to/java or install JDK 21+ in PATH." >&2
-    exit 1
-  fi
-}
-
-check_java
-export JAVA_BIN
 
 require_file "$SERVER_BIN"
 require_file "$CLIENT_DIR/start.sh"

@@ -18,26 +18,6 @@ if "%WAIT_TIMEOUT_SEC%"=="" set "WAIT_TIMEOUT_SEC=900"
 set "SERVER_EXE=%SERVER_DIR%\lychee-arena-server.exe"
 set "MATCH_ID=local-debug-l1"
 
-where java >nul 2>nul
-if errorlevel 1 (
-  echo [ERROR] Java is not available. Please install JDK 21+ and make java available in PATH.
-  goto fail
-)
-
-for /f "tokens=3" %%V in ('java -version 2^>^&1 ^| findstr /i "version"') do set "JAVA_VERSION=%%~V"
-for /f "tokens=1 delims=." %%M in ("%JAVA_VERSION%") do set "JAVA_MAJOR=%%M"
-if "%JAVA_MAJOR%"=="1" (
-  for /f "tokens=2 delims=." %%M in ("%JAVA_VERSION%") do set "JAVA_MAJOR=%%M"
-)
-if "%JAVA_MAJOR%"=="" (
-  echo [ERROR] Unable to detect Java version. Please install JDK 21+ and make java available in PATH.
-  goto fail
-)
-if %JAVA_MAJOR% LSS 21 (
-  echo [ERROR] JDK 21+ is required. Current Java version is %JAVA_VERSION%.
-  goto fail
-)
-
 if not exist "%SERVER_EXE%" (
   echo [ERROR] Missing server exe: "%SERVER_EXE%"
   goto fail

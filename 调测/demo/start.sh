@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# 启动官方 L1 demo 对照客户端（原生二进制，无需 Java）。玩家默认 2002。
+# 用法：  ./start.sh [playerId] [host] [port] [playerName]
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -7,31 +9,15 @@ PLAYER_ID="${1:-2002}"
 BACKEND_HOST="${2:-127.0.0.1}"
 BACKEND_PORT="${3:-30000}"
 PLAYER_NAME="${4:-demo-l1}"
-JAR="$DIR/l1-starter-blocker-1.0.0-SNAPSHOT.jar"
-JAVA_BIN="${JAVA_BIN:-java}"
 
-check_java() {
-  command -v "$JAVA_BIN" >/dev/null 2>&1 || {
-    echo "[ERROR] Java is not available: $JAVA_BIN" >&2
-    exit 1
-  }
-  local version_line major
-  version_line="$("$JAVA_BIN" -version 2>&1 | head -n 1)"
-  major="$(printf '%s\n' "$version_line" | sed -E 's/.*version "([0-9]+).*/\1/')"
-  if [[ ! "$major" =~ ^[0-9]+$ || "$major" -lt 21 ]]; then
-    echo "[ERROR] JDK 21+ is required. Current java: $version_line" >&2
-    exit 1
-  fi
-}
+# 按当前系统选原生二进制（Mac arm64 用 macos 版，其余用 Linux x86-64 ELF）
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64|Darwin-aarch64) BIN="$DIR/l1-demo-macos-arm64" ;;
+  *)                           BIN="$DIR/l1-demo" ;;
+esac
+[[ -x "$BIN" ]] || { echo "[ERROR] 缺少 L1 demo 二进制：$BIN" >&2; exit 1; }
 
-if [[ ! -f "$JAR" ]]; then
-  echo "[ERROR] Missing L1 demo jar: $JAR" >&2
-  exit 1
-fi
-
-check_java
-
-exec "$JAVA_BIN" -jar "$JAR" \
+exec "$BIN" \
   --backend-host="$BACKEND_HOST" \
   --backend-port="$BACKEND_PORT" \
   --player-id="$PLAYER_ID" \
