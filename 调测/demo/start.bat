@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 rem 启动官方 L1 demo 对照客户端（原生 exe，无需 Java）。玩家默认 2002。
 rem 用法：  start.bat [playerId] [host] [port] [playerName]
 setlocal
