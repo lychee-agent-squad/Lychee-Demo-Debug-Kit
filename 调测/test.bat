@@ -12,7 +12,7 @@ if not "%~1"=="" set "PORT=%~1"
 set "SEED=20260618"
 if not "%~2"=="" set "SEED=%~2"
 
-if "%ROUND_TIMEOUT_MS%"=="" set "ROUND_TIMEOUT_MS=100"
+if "%ROUND_TIMEOUT_MS%"=="" set "ROUND_TIMEOUT_MS=500"
 if "%WAIT_TIMEOUT_SEC%"=="" set "WAIT_TIMEOUT_SEC=900"
 
 set "SERVER_EXE=%SERVER_DIR%\lychee-arena-server.exe"
@@ -70,7 +70,7 @@ echo [1/3] Starting Lychee Arena Server on 127.0.0.1:%PORT%
 echo       Output directory: "%SERVER_DIR%"
 echo       Seed: %SEED%
 echo       Map: "%MAP_FILE%"
-start "lychee-server" /D "%SERVER_DIR%" cmd /c lychee-arena-server.exe --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% --camp-policy fixed --red-player-id 1001 --blue-player-id 2002 -p %PORT% -m "%MAP_FILE%" -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
+start "lychee-server" /D "%SERVER_DIR%" cmd /c lychee-arena-server.exe --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% -p %PORT% -m "%MAP_FILE%" -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
 
 timeout /t 3 /nobreak >nul
 

@@ -1,3 +1,4 @@
 ui/**/Build/*.unityweb filter=lfs diff=lfs merge=lfs -text
 server/lychee-arena-server filter=lfs diff=lfs merge=lfs -text
 server/lychee-arena-server.exe filter=lfs diff=lfs merge=lfs -text
+server/lychee-arena-server-macos-arm64 filter=lfs diff=lfs merge=lfs -text

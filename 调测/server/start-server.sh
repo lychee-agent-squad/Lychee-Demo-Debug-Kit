@@ -15,10 +15,14 @@ SERVER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PORT="${1:-30000}"
 SEED="${2:-20260618}"
 MAP_ARG="${3:-map_config.json}"
-ROUND_TIMEOUT_MS="${ROUND_TIMEOUT_MS:-100}"
+ROUND_TIMEOUT_MS="${ROUND_TIMEOUT_MS:-500}"
 MATCH_ID="${MATCH_ID:-local-debug-l1}"
 
-SERVER_BIN="$SERVER_DIR/lychee-arena-server"
+# 按当前系统选原生服务端二进制（Mac arm64 用 macos 版，其余用 Linux x86-64 ELF）
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64|Darwin-aarch64) SERVER_BIN="$SERVER_DIR/lychee-arena-server-macos-arm64" ;;
+  *)                           SERVER_BIN="$SERVER_DIR/lychee-arena-server" ;;
+esac
 if [[ "$MAP_ARG" = /* ]]; then
   MAP_FILE="$MAP_ARG"
 else
@@ -57,9 +61,6 @@ exec "$SERVER_BIN" \
   --debug-replay true \
   --seed "$SEED" \
   --match-id "$MATCH_ID" \
-  --camp-policy fixed \
-  --red-player-id 1001 \
-  --blue-player-id 2002 \
   -p "$PORT" \
   -m "$MAP_FILE" \
   -r "$SERVER_DIR" \

@@ -18,7 +18,7 @@ if not "%~1"=="" set "PORT=%~1"
 set "SEED=20260618"
 if not "%~2"=="" set "SEED=%~2"
 
-if "%ROUND_TIMEOUT_MS%"=="" set "ROUND_TIMEOUT_MS=100"
+if "%ROUND_TIMEOUT_MS%"=="" set "ROUND_TIMEOUT_MS=500"
 if "%MATCH_ID%"=="" set "MATCH_ID=local-debug-l1"
 
 set "SERVER_EXE=%SERVER_DIR%\lychee-arena-server.exe"
@@ -57,6 +57,6 @@ echo 关闭本窗口或按 Ctrl+C 可停止服务端。对局结束后，回放/
 echo.
 
 cd /d "%SERVER_DIR%"
-"%SERVER_EXE%" --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% --camp-policy fixed --red-player-id 1001 --blue-player-id 2002 -p %PORT% -m "%MAP_FILE%" -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
+"%SERVER_EXE%" --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% -p %PORT% -m "%MAP_FILE%" -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
 
 endlocal
