@@ -9,8 +9,8 @@
       <base href="/litchi_delivery_replay/">
     <style>
       html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #050505; }
-      #unity-container.unity-desktop { width: 100vw; height: 100vh; background: #050505; }
-      #unity-canvas { background: #000; }
+      #unity-container.unity-desktop { position: fixed; inset: 0; left: 0; top: 0; transform: none; width: 100vw; height: 100vh; display: block; overflow: hidden; background: #050505; }
+      #unity-canvas { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; display: block; background: #000; }
       #unity-footer { display: none; }
       #unity-warning { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); max-width: min(720px, calc(100vw - 32px)); z-index: 20; color: #f7dfae; background: rgba(36, 16, 12, 0.94); border: 1px solid #a77a35; border-radius: 6px; box-shadow: 0 18px 46px rgba(0,0,0,0.42); }
       #unity-loading-bar { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 48px)); padding: 28px 34px 30px; background: linear-gradient(180deg, rgba(27,22,18,0.96), rgba(12,10,9,0.96)); border: 1px solid #9c7439; border-radius: 8px; box-shadow: 0 28px 80px rgba(0,0,0,0.58); }
@@ -76,13 +76,13 @@
       }
 
       var buildUrl = "Build";
-      var buildStamp = "20260629145504";
-      var loaderUrl = buildUrl + "/LycheeReplay_WebGL_20260629_225328_Linux.loader.js" + "?v=" + buildStamp;
+      var buildStamp = "20260701003550";
+      var loaderUrl = buildUrl + "/LycheeReplay_WebGL_20260701_083403_Linux.loader.js" + "?v=" + buildStamp;
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/LycheeReplay_WebGL_20260629_225328_Linux.data.unityweb" + "?v=" + buildStamp,
-        frameworkUrl: buildUrl + "/LycheeReplay_WebGL_20260629_225328_Linux.framework.js.unityweb" + "?v=" + buildStamp,
-        codeUrl: buildUrl + "/LycheeReplay_WebGL_20260629_225328_Linux.wasm.unityweb" + "?v=" + buildStamp,
+        dataUrl: buildUrl + "/LycheeReplay_WebGL_20260701_083403_Linux.data.unityweb" + "?v=" + buildStamp,
+        frameworkUrl: buildUrl + "/LycheeReplay_WebGL_20260701_083403_Linux.framework.js.unityweb" + "?v=" + buildStamp,
+        codeUrl: buildUrl + "/LycheeReplay_WebGL_20260701_083403_Linux.wasm.unityweb" + "?v=" + buildStamp,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "一骑红尘：荔枝争运战",
@@ -106,11 +106,37 @@
       // If you would like all file writes inside Unity Application.persistentDataPath
       // directory to automatically persist so that the contents are remembered when
       // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
+      config.autoSyncPersistentDataPath = true;
       // This autosyncing is currently not the default behavior to avoid regressing
       // existing user projects that might rely on the earlier manual
       // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
       // expected to change.
+
+      function fitUnityCanvas() {
+        var container = document.querySelector("#unity-container");
+        var viewport = window.visualViewport;
+        var ww = Math.max(1, viewport ? viewport.width : window.innerWidth);
+        var wh = Math.max(1, viewport ? viewport.height : window.innerHeight);
+        if (container) {
+          container.style.position = "fixed";
+          container.style.inset = "0";
+          container.style.left = "0";
+          container.style.top = "0";
+          container.style.transform = "none";
+          container.style.width = ww + "px";
+          container.style.height = wh + "px";
+          container.style.display = "block";
+          container.style.overflow = "hidden";
+        }
+        canvas.style.width = ww + "px";
+        canvas.style.height = wh + "px";
+        canvas.style.maxWidth = "100vw";
+        canvas.style.maxHeight = "100vh";
+        canvas.style.display = "block";
+      }
+      window.addEventListener("resize", fitUnityCanvas);
+      window.addEventListener("orientationchange", fitUnityCanvas);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", fitUnityCanvas);
 
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas:
@@ -129,11 +155,24 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "100vw";
-        canvas.style.height = "100vh";
+        fitUnityCanvas();
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
+
+      (function(){
+        var suppressedShaders = ['Hidden/CoreSRP/CoreCopy', 'Hidden/Universal Render Pipeline/StencilDitherMaskSeed', 'Hidden/Universal/HDRDebugView'];
+        var rawLog = console.log.bind(console);
+        var pendingShaderPrefix = false;
+        console.log = function(){
+          var args = Array.prototype.slice.call(arguments);
+          var msg = args.map(function(v){ return String(v); }).join(' ');
+          if (msg.trim() === 'ERROR: Shader') { pendingShaderPrefix = true; return; }
+          for (var i = 0; i < suppressedShaders.length; i++) { if (msg.indexOf(suppressedShaders[i]) >= 0) { pendingShaderPrefix = false; return; } }
+          if (pendingShaderPrefix) { pendingShaderPrefix = false; rawLog('ERROR: Shader '); }
+          return rawLog.apply(console, args);
+        };
+      })();
 
       var script = document.createElement("script");
       script.src = loaderUrl;
@@ -152,11 +191,13 @@
         }
         if (!isNaN(requestedDpr) && requestedDpr > 0) renderDpr = Math.min(4, Math.max(0.75, requestedDpr));
         config.devicePixelRatio = renderDpr;
+        fitUnityCanvas();
         window.__lycheeResumeAudio = function(){ try { var ctx = (typeof WEBAudio !== 'undefined' && WEBAudio && WEBAudio.audioContext) ? WEBAudio.audioContext : null; if (!ctx && typeof Module !== 'undefined' && Module) ctx = Module.webAudioContext || Module.audioContext || null; if (ctx && ctx.state === 'suspended' && ctx.resume) ctx.resume(); } catch(e) {} };
         ['pointerdown','touchstart','keydown'].forEach(function(t){ window.addEventListener(t, window.__lycheeResumeAudio, { passive: true }); });
         createUnityInstance(canvas, config, (progress) => {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
               }).then((unityInstance) => {
+          window.__unityInstance = unityInstance;
           setTimeout(function(){ if (window.__lycheeHideSplash) window.__lycheeHideSplash(); }, 2600);
 
                 document.querySelector("#unity-loading-bar").style.display = "none";

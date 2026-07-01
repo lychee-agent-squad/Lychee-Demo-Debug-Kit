@@ -14,7 +14,7 @@ WAIT_TIMEOUT_SEC="${WAIT_TIMEOUT_SEC:-900}"
 MATCH_ID="local-debug-l1"
 JAVA_BIN="${JAVA_BIN:-java}"
 
-SERVER_JAR="$SERVER_DIR/Lychee-Arena-Server-1.0.0-SNAPSHOT.jar"
+SERVER_BIN="$SERVER_DIR/lychee-arena-server"
 if [[ "$MAP_ARG" = /* ]]; then
   MAP_FILE="$MAP_ARG"
 else
@@ -69,7 +69,7 @@ check_java() {
 check_java
 export JAVA_BIN
 
-require_file "$SERVER_JAR"
+require_file "$SERVER_BIN"
 require_file "$MAP_FILE"
 require_file "$CLIENT_DIR/start.sh"
 require_file "$DEMO_DIR/start.sh"
@@ -93,7 +93,7 @@ echo "      Seed: $SEED"
 echo "      Map: $MAP_FILE"
 (
   cd "$SERVER_DIR"
-  "$JAVA_BIN" -jar "$SERVER_JAR" \
+  "$SERVER_BIN" \
     --mode client-debug \
     --debug-visibility full \
     --debug-replay true \
