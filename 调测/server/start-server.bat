@@ -1,13 +1,14 @@
 @echo off
 chcp 65001 >nul
-rem 单独快速启动荔枝争运战裁判服务端（Windows，原生 exe，无需 Java）。
-rem 适用场景：保持服务端常驻反复调试客户端；或让“用户自带客户端”对阵“我们的 demo”。
-rem 启动后服务端在本窗口前台运行，等待两名玩家（红 1001 / 蓝 2002）连接：
-rem   - 我方对照客户端：另开窗口执行  ..\demo\start.bat   2002 127.0.0.1 ^<端口^> demo-l1
-rem   - 用户自己的客户端：连接 127.0.0.1:^<端口^>，以 playerId=1001 注册
-rem 两名玩家都连上、对局结束后，回放与分数会写在本目录（server\）下。
-rem 用法：  start-server.bat [端口] [随机种子]
-rem   默认：端口 30000，种子 20260618（地图用服务端内置官方图，无需指定）
+rem Start the Lychee Arena referee server on its own (Windows, native exe, no Java needed).
+rem Use it to keep the server running while you repeatedly restart your client,
+rem or to run "your own client" against "our demo".
+rem The server runs in the foreground of this window and waits for two players (1001 / 2002):
+rem   - our reference client: open another window and run  ..\demo\start.bat   2002 127.0.0.1 <port> demo-l1
+rem   - your own client: connect to 127.0.0.1:<port> and register as playerId=1001
+rem Once both players connect and the match ends, replay and score are written under this folder (server\).
+rem Usage:  start-server.bat [port] [seed]
+rem   Defaults: port 30000, seed 20260618 (map uses the server's built-in official map, no need to specify)
 setlocal
 
 set "SERVER_DIR=%~dp0"
@@ -25,24 +26,24 @@ if "%MATCH_ID%"=="" set "MATCH_ID=local-debug-l1"
 set "SERVER_EXE=%SERVER_DIR%\lychee-arena-server.exe"
 
 if not exist "%SERVER_EXE%" (
-  echo [ERROR] 缺少服务端 exe："%SERVER_EXE%"
+  echo [ERROR] Missing server exe: "%SERVER_EXE%"
   pause
   exit /b 1
 )
 
 del /q "%SERVER_DIR%\replay.txt" "%SERVER_DIR%\debug_replay.txt" "%SERVER_DIR%\client_debug.txt" "%SERVER_DIR%\data.csv" "%SERVER_DIR%\log.txt" 2>nul
 
-echo 启动裁判服务端：127.0.0.1:%PORT%
-echo   输出目录："%SERVER_DIR%"
-echo   随机种子：%SEED%
-echo   玩家 1001 / 2002，阵营由服务端随机分配
+echo Starting referee server: 127.0.0.1:%PORT%
+echo   Output directory: "%SERVER_DIR%"
+echo   Seed: %SEED%
+echo   Players 1001 / 2002, camps assigned randomly by the server
 echo.
-echo 请在另外的窗口连入两名玩家，例如：
+echo Connect two players from other windows, for example:
 echo   "%SERVER_DIR%\..\demo\start.bat"   2002 127.0.0.1 %PORT% demo-l1
 echo   "%SERVER_DIR%\..\client\start.bat" 1001 127.0.0.1 %PORT% client-l1
-echo （把上面的 client 换成你自己的客户端即可，只要连 127.0.0.1:%PORT% 并以 playerId=1001 注册。）
+echo (Replace the client above with your own client; just connect to 127.0.0.1:%PORT% and register as playerId=1001.)
 echo.
-echo 关闭本窗口或按 Ctrl+C 可停止服务端。对局结束后，回放/分数在本目录生成。
+echo Close this window or press Ctrl+C to stop the server. Replay/score appear in this folder when the match ends.
 echo.
 
 cd /d "%SERVER_DIR%"

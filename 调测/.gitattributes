@@ -4,3 +4,6 @@ server/lychee-arena-server.exe filter=lfs diff=lfs merge=lfs -text
 server/lychee-arena-server-macos-arm64 filter=lfs diff=lfs merge=lfs -text
 client/l1-demo* filter=lfs diff=lfs merge=lfs -text
 demo/l1-demo* filter=lfs diff=lfs merge=lfs -text
+
+# Windows .bat must keep CRLF and never be EOL-normalized (LF crashes cmd.exe)
+*.bat -text

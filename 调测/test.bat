@@ -39,7 +39,7 @@ del /q "%SERVER_DIR%\replay.txt" "%SERVER_DIR%\debug_replay.txt" "%SERVER_DIR%\c
 echo [1/3] Starting Lychee Arena Server on 127.0.0.1:%PORT%
 echo       Output directory: "%SERVER_DIR%"
 echo       Seed: %SEED%
-start "lychee-server" /D "%SERVER_DIR%" cmd /c lychee-arena-server.exe --mode client-debug --debug-visibility full --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r . -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
+start "lychee-server" /D "%SERVER_DIR%" cmd /c "chcp 65001>nul & lychee-arena-server.exe --mode client-debug --debug-visibility full --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r . -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000"
 
 timeout /t 3 /nobreak >nul
 
@@ -61,7 +61,7 @@ set /a WAITED=0
 if exist "%SERVER_DIR%\data.csv" goto done
 timeout /t 2 /nobreak >nul
 set /a WAITED=%WAITED%+2
-rem 心跳：每 10 秒打印一行，表示对局仍在进行（服务端/客户端各自的窗口也在滚日志）。
+rem heartbeat: print one line every 10s so a running match does not look frozen
 set /a HB=WAITED %% 10
 if %HB%==0 echo   Match running... elapsed %WAITED%s ^(server/client/demo run in their own windows; ROUND_TIMEOUT_MS=50 for a faster match^)
 if %WAITED% GEQ %WAIT_TIMEOUT_SEC% goto timeout

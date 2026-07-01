@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
-rem 启动官方 L1 demo 客户端（原生 exe，无需 Java）。玩家默认 1001。
-rem 用法：  start.bat [playerId] [host] [port] [playerName]
+rem Start the official L1 demo client (native exe, no Java needed). Default player 1001.
+rem Usage:  start.bat [playerId] [host] [port] [playerName]
 setlocal
 
 set "PLAYER_ID=%~1"
