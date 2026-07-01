@@ -16,12 +16,6 @@ if "%ROUND_TIMEOUT_MS%"=="" set "ROUND_TIMEOUT_MS=500"
 if "%WAIT_TIMEOUT_SEC%"=="" set "WAIT_TIMEOUT_SEC=900"
 
 set "SERVER_EXE=%SERVER_DIR%\lychee-arena-server.exe"
-set "MAP_FILE=%SERVER_DIR%\map_config.json"
-if "%~3"=="" goto map_ready
-set "MAP_FILE=%~3"
-if exist "%MAP_FILE%" goto map_ready
-set "MAP_FILE=%SERVER_DIR%\%~3"
-:map_ready
 set "MATCH_ID=local-debug-l1"
 
 where java >nul 2>nul
@@ -49,11 +43,6 @@ if not exist "%SERVER_EXE%" (
   goto fail
 )
 
-if not exist "%MAP_FILE%" (
-  echo [ERROR] Missing map file: "%MAP_FILE%"
-  goto fail
-)
-
 if not exist "%CLIENT_DIR%\start.bat" (
   echo [ERROR] Missing client startup script: "%CLIENT_DIR%\start.bat"
   goto fail
@@ -69,8 +58,7 @@ del /q "%SERVER_DIR%\replay.txt" "%SERVER_DIR%\debug_replay.txt" "%SERVER_DIR%\c
 echo [1/3] Starting Lychee Arena Server on 127.0.0.1:%PORT%
 echo       Output directory: "%SERVER_DIR%"
 echo       Seed: %SEED%
-echo       Map: "%MAP_FILE%"
-start "lychee-server" /D "%SERVER_DIR%" cmd /c lychee-arena-server.exe --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% -p %PORT% -m "%MAP_FILE%" -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
+start "lychee-server" /D "%SERVER_DIR%" cmd /c lychee-arena-server.exe --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
 
 timeout /t 3 /nobreak >nul
 

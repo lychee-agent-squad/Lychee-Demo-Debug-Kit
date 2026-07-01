@@ -8,7 +8,6 @@ DEMO_DIR="$ROOT/demo"
 
 PORT="${1:-30000}"
 SEED="${2:-20260618}"
-MAP_ARG="${3:-map_config.json}"
 ROUND_TIMEOUT_MS="${ROUND_TIMEOUT_MS:-500}"
 WAIT_TIMEOUT_SEC="${WAIT_TIMEOUT_SEC:-900}"
 MATCH_ID="local-debug-l1"
@@ -19,11 +18,6 @@ case "$(uname -s)-$(uname -m)" in
   Darwin-arm64|Darwin-aarch64) SERVER_BIN="$SERVER_DIR/lychee-arena-server-macos-arm64" ;;
   *)                           SERVER_BIN="$SERVER_DIR/lychee-arena-server" ;;
 esac
-if [[ "$MAP_ARG" = /* ]]; then
-  MAP_FILE="$MAP_ARG"
-else
-  MAP_FILE="$SERVER_DIR/$MAP_ARG"
-fi
 
 require_file() {
   if [[ ! -f "$1" ]]; then
@@ -74,7 +68,6 @@ check_java
 export JAVA_BIN
 
 require_file "$SERVER_BIN"
-require_file "$MAP_FILE"
 require_file "$CLIENT_DIR/start.sh"
 require_file "$DEMO_DIR/start.sh"
 
@@ -94,7 +87,6 @@ rm -f \
 echo "[1/3] Starting Lychee Arena Server on 127.0.0.1:$PORT"
 echo "      Output directory: $SERVER_DIR"
 echo "      Seed: $SEED"
-echo "      Map: $MAP_FILE"
 (
   cd "$SERVER_DIR"
   "$SERVER_BIN" \
@@ -104,7 +96,6 @@ echo "      Map: $MAP_FILE"
     --seed "$SEED" \
     --match-id "$MATCH_ID" \
     -p "$PORT" \
-    -m "$MAP_FILE" \
     -r "$SERVER_DIR" \
     -a "$ROUND_TIMEOUT_MS" \
     -c 30000 \

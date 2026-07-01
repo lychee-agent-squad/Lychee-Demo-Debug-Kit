@@ -5,8 +5,8 @@ rem 启动后服务端在本窗口前台运行，等待两名玩家（红 1001 /
 rem   - 我方对照客户端：另开窗口执行  ..\demo\start.bat   2002 127.0.0.1 ^<端口^> demo-l1
 rem   - 用户自己的客户端：连接 127.0.0.1:^<端口^>，以 playerId=1001 注册
 rem 两名玩家都连上、对局结束后，回放与分数会写在本目录（server\）下。
-rem 用法：  start-server.bat [端口] [随机种子] [地图文件]
-rem   默认：端口 30000，种子 20260618，地图 map_config.json
+rem 用法：  start-server.bat [端口] [随机种子]
+rem   默认：端口 30000，种子 20260618（地图用服务端内置官方图，无需指定）
 setlocal
 
 set "SERVER_DIR=%~dp0"
@@ -22,20 +22,9 @@ if "%ROUND_TIMEOUT_MS%"=="" set "ROUND_TIMEOUT_MS=500"
 if "%MATCH_ID%"=="" set "MATCH_ID=local-debug-l1"
 
 set "SERVER_EXE=%SERVER_DIR%\lychee-arena-server.exe"
-set "MAP_FILE=%SERVER_DIR%\map_config.json"
-if "%~3"=="" goto map_ready
-set "MAP_FILE=%~3"
-if exist "%MAP_FILE%" goto map_ready
-set "MAP_FILE=%SERVER_DIR%\%~3"
-:map_ready
 
 if not exist "%SERVER_EXE%" (
   echo [ERROR] 缺少服务端 exe："%SERVER_EXE%"
-  pause
-  exit /b 1
-)
-if not exist "%MAP_FILE%" (
-  echo [ERROR] 缺少地图文件："%MAP_FILE%"
   pause
   exit /b 1
 )
@@ -45,8 +34,7 @@ del /q "%SERVER_DIR%\replay.txt" "%SERVER_DIR%\debug_replay.txt" "%SERVER_DIR%\c
 echo 启动裁判服务端：127.0.0.1:%PORT%
 echo   输出目录："%SERVER_DIR%"
 echo   随机种子：%SEED%
-echo   地图："%MAP_FILE%"
-echo   红方 playerId=1001  蓝方 playerId=2002
+echo   玩家 1001 / 2002，阵营由服务端随机分配
 echo.
 echo 请在另外的窗口连入两名玩家，例如：
 echo   "%SERVER_DIR%\..\demo\start.bat"   2002 127.0.0.1 %PORT% demo-l1
@@ -57,6 +45,6 @@ echo 关闭本窗口或按 Ctrl+C 可停止服务端。对局结束后，回放/
 echo.
 
 cd /d "%SERVER_DIR%"
-"%SERVER_EXE%" --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% -p %PORT% -m "%MAP_FILE%" -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
+"%SERVER_EXE%" --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
 
 endlocal

@@ -6,15 +6,14 @@
 #   - 用户自己的客户端：连接 127.0.0.1:<端口>，以 playerId=1001 注册即可
 #     （也可直接用 ../client/start.sh 1001 127.0.0.1 <端口> client-l1）
 # 两名玩家都连上、对局结束后，回放与分数会写在本目录（server/）下。
-# 用法：  ./start-server.sh [端口] [随机种子] [地图文件]
-#   默认：端口 30000，种子 20260618，地图 map_config.json
+# 用法：  ./start-server.sh [端口] [随机种子]
+#   默认：端口 30000，种子 20260618（地图用服务端内置官方图，无需指定）
 set -euo pipefail
 
 SERVER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 PORT="${1:-30000}"
 SEED="${2:-20260618}"
-MAP_ARG="${3:-map_config.json}"
 ROUND_TIMEOUT_MS="${ROUND_TIMEOUT_MS:-500}"
 MATCH_ID="${MATCH_ID:-local-debug-l1}"
 
@@ -23,14 +22,8 @@ case "$(uname -s)-$(uname -m)" in
   Darwin-arm64|Darwin-aarch64) SERVER_BIN="$SERVER_DIR/lychee-arena-server-macos-arm64" ;;
   *)                           SERVER_BIN="$SERVER_DIR/lychee-arena-server" ;;
 esac
-if [[ "$MAP_ARG" = /* ]]; then
-  MAP_FILE="$MAP_ARG"
-else
-  MAP_FILE="$SERVER_DIR/$MAP_ARG"
-fi
 
-[[ -x "$SERVER_BIN" ]] || { echo "[ERROR] 缺少服务端二进制（Linux ELF）：$SERVER_BIN" >&2; exit 1; }
-[[ -f "$MAP_FILE" ]]   || { echo "[ERROR] 缺少地图文件：$MAP_FILE" >&2; exit 1; }
+[[ -x "$SERVER_BIN" ]] || { echo "[ERROR] 缺少服务端二进制：$SERVER_BIN" >&2; exit 1; }
 
 # 清理上一局的输出，确保本局结果干净。
 rm -f \
@@ -43,8 +36,7 @@ rm -f \
 echo "启动裁判服务端：127.0.0.1:$PORT"
 echo "  输出目录：$SERVER_DIR"
 echo "  随机种子：$SEED"
-echo "  地图：$MAP_FILE"
-echo "  红方 playerId=1001  蓝方 playerId=2002"
+echo "  玩家 1001 / 2002，阵营由服务端随机分配"
 echo
 echo "请在另外的终端连入两名玩家，例如："
 echo "  $SERVER_DIR/../demo/start.sh   2002 127.0.0.1 $PORT demo-l1"
@@ -62,7 +54,6 @@ exec "$SERVER_BIN" \
   --seed "$SEED" \
   --match-id "$MATCH_ID" \
   -p "$PORT" \
-  -m "$MAP_FILE" \
   -r "$SERVER_DIR" \
   -a "$ROUND_TIMEOUT_MS" \
   -c 30000 \
