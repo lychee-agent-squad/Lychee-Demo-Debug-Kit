@@ -50,7 +50,6 @@ cd "$SERVER_DIR"
 exec "$SERVER_BIN" \
   --mode client-debug \
   --debug-visibility full \
-  --debug-replay true \
   --seed "$SEED" \
   --match-id "$MATCH_ID" \
   -p "$PORT" \

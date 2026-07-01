@@ -92,7 +92,6 @@ echo "      Seed: $SEED"
   "$SERVER_BIN" \
     --mode client-debug \
     --debug-visibility full \
-    --debug-replay true \
     --seed "$SEED" \
     --match-id "$MATCH_ID" \
     -p "$PORT" \
@@ -151,7 +150,6 @@ echo
 echo "Match finished."
 echo "Outputs:"
 echo "  $SERVER_DIR/replay.txt"
-echo "  $SERVER_DIR/debug_replay.txt"
 echo "  $SERVER_DIR/client_debug.txt"
 echo "  $SERVER_DIR/data.csv"
 echo "  $SERVER_DIR/log.txt"

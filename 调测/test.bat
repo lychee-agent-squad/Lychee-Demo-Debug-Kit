@@ -58,7 +58,7 @@ del /q "%SERVER_DIR%\replay.txt" "%SERVER_DIR%\debug_replay.txt" "%SERVER_DIR%\c
 echo [1/3] Starting Lychee Arena Server on 127.0.0.1:%PORT%
 echo       Output directory: "%SERVER_DIR%"
 echo       Seed: %SEED%
-start "lychee-server" /D "%SERVER_DIR%" cmd /c lychee-arena-server.exe --mode client-debug --debug-visibility full --debug-replay true --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
+start "lychee-server" /D "%SERVER_DIR%" cmd /c lychee-arena-server.exe --mode client-debug --debug-visibility full --seed %SEED% --match-id %MATCH_ID% -p %PORT% -r "%SERVER_DIR%" -a %ROUND_TIMEOUT_MS% -c 30000 -d 30000
 
 timeout /t 3 /nobreak >nul
 
@@ -95,7 +95,6 @@ if %DATA_LINES% LSS 2 (
 call :sync_ui_replay
 echo Outputs:
 echo   "%SERVER_DIR%\replay.txt"
-echo   "%SERVER_DIR%\debug_replay.txt"
 echo   "%SERVER_DIR%\client_debug.txt"
 echo   "%SERVER_DIR%\data.csv"
 echo   "%SERVER_DIR%\log.txt"
