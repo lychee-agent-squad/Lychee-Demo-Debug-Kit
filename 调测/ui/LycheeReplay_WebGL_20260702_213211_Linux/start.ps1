@@ -14,4 +14,4 @@ $server = Join-Path $root 'start_local_server.ps1'
 $p = Start-Process powershell -WindowStyle Minimized -PassThru -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',$server)
 Set-Content -Path $pidPath -Value $p.Id
 Write-Host "Started Lychee WebGL server on http://127.0.0.1:9091/litchi_delivery_replay/ (PID $($p.Id))."
-Start-Process $url
+# Browser is opened once by start_local_server.ps1 after the listener is ready; do not open again here.
