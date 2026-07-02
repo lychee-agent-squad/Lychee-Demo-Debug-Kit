@@ -1,2 +1,5 @@
-# Linux/Mac supplement package (>100MB) tracked via Git LFS
-Linux-Mac补充包.zip filter=lfs diff=lfs merge=lfs -text
+# Linux/Mac supplement folder — native binaries via Git LFS
+Linux-Mac补充包/server/lychee-arena-server filter=lfs diff=lfs merge=lfs -text
+Linux-Mac补充包/server/lychee-arena-server-macos-arm64 filter=lfs diff=lfs merge=lfs -text
+Linux-Mac补充包/demo/l1-demo* filter=lfs diff=lfs merge=lfs -text
+Linux-Mac补充包/client/l1-demo* filter=lfs diff=lfs merge=lfs -text

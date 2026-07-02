@@ -4,6 +4,3 @@ Thumbs.db
 
 # Local-only reference doc — must NOT be published to the remote
 服务端启动参数与输出字段中文说明.md
-
-# Extracted supplement folder (we ship the .zip, not the loose extraction)
-Linux-Mac补充包/
