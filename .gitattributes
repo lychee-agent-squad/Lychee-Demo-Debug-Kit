@@ -1,0 +1,2 @@
+# Linux/Mac supplement package (>100MB) tracked via Git LFS
+Linux-Mac补充包.zip filter=lfs diff=lfs merge=lfs -text

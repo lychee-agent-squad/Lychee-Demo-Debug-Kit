@@ -104,7 +104,6 @@ for /d %%D in ("%ROOT%ui\LycheeReplay_WebGL_*") do (
 )
 if defined UI_STREAMING (
   copy /Y "%SERVER_DIR%\replay.txt" "%UI_STREAMING%\replay.txt" >nul 2>nul
-  copy /Y "%SERVER_DIR%\replay.txt" "%UI_STREAMING%\reply.txt" >nul 2>nul
   echo Synced replay to UI StreamingAssets: "%UI_STREAMING%\replay.txt"
 )
 exit /b 0

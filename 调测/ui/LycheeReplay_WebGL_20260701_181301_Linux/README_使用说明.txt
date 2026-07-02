@@ -24,8 +24,7 @@
 - 只有 ?path=http://... 才需要机器能访问对应 HTTP 地址；离线机器不要用 http://... 形式。
 
 本机临时测试：
-- Linux：执行 ./start.sh；默认端口 9091，访问路径前缀 /litchi_delivery_replay/，HOST=0.0.0.0，NO_OPEN=1 可只启动不打开浏览器。
-- Windows：双击 start.bat 或 start_local_server.bat；脚本会优先使用 PowerShell 内置服务器。
+- 双击 start.bat 启动本地 HTTP 服务（使用 PowerShell 内置服务器，端口 9091，访问路径前缀 /litchi_delivery_replay/）；双击 stop.bat 停止。
 
 常见卡住原因：
 - 双击 index.html：浏览器会阻止 StreamingAssets 文本读取，回放无法启动。

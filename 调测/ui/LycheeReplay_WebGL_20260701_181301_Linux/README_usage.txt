@@ -10,8 +10,7 @@ Required folders/files:
 - TemplateData/
 
 Local test:
-- Linux: run ./start.sh. Default port is 9091, URL prefix /litchi_delivery_replay/; set NO_OPEN=1 to start without opening a browser.
-- Windows: double-click start.bat or start_local_server.bat. Use stop.bat to stop it.
+- Double-click start.bat to start the local HTTP server (PowerShell built-in server, port 9091, URL prefix /litchi_delivery_replay/). Use stop.bat to stop it.
 - External replay: http://host:9091/litchi_delivery_replay/?path=/data/results/game/replay/serve/replay.txt
 - Map switch: http://host:9091/litchi_delivery_replay/?map=map_1 ; selector: http://host:9091/litchi_delivery_replay/?map=select
 - Map + replay: http://host:9091/litchi_delivery_replay/?map=map_1&path=/data/results/game/replay/serve/replay.txt
